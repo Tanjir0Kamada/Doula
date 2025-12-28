@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доула | Корзина и оплата</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B4513',
+                        'primary-dark': '#654321',
+                        secondary: '#f8f9fa',
+                        success: '#10b981',
+                        'success-dark': '#059669',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'pulse-slow': 'pulse 2s infinite',
+                        'bounce-slow': 'bounce 1.5s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen transition-colors duration-300">
+
+    <!-- Шапка -->
+    <header class="header bg-white shadow-md transition-colors duration-300 relative">
+        <nav class="navbar max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="nav-brand group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-heart text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-primary">Доула</span>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium transition-colors duration-300 flex items-center gap-2">
+                        <i class="fas fa-home"></i>
+                        Главная
+                    </a>
+                    <a href="services.html" class="text-gray-700 hover:text-primary font-medium transition-colors duration-300 flex items-center gap-2">
+                        <i class="fas fa-concierge-bell"></i>
+                        Услуги
+                    </a>
+                    <a href="cart.html" class="text-primary font-medium transition-colors duration-300 flex items-center gap-2 relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        Корзина
+                        <span class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full w-4 h-4 flex items-center justify-center" id="cartCount">3</span>
+                    </a>
+                    <a href="login.html" class="text-gray-700 hover:text-primary font-medium transition-colors duration-300 flex items-center gap-2">
+                        <i class="fas fa-user-circle"></i>
+                        Профиль
+                    </a>
+
+                    <li class="nav-item">
+                            <button id="darkModeToggle" 
+                            class="w-10 h-10 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-dark transition-all duration-300 hover:scale-110 ml-4">
+                            <i class="fas fa-moon text-sm"></i>
+                        </button>
+                    </li>
+                </div>
+
+                <!-- Иконка корзины для мобильных -->
+                <a href="cart.html" class="md:hidden text-gray-700 hover:text-primary relative">
+                    <i class="fas fa-shopping-cart text-2xl"></i>
+                    <span class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full w-6 h-6 flex items-center justify-center" id="cartCountMobile">3</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="min-h-[calc(100vh-80px)] py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- Заголовок и прогресс -->
+        <div class="mb-12 animate-fade-in">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-2">Корзина услуг</h1>
+                    <p class="text-xl text-gray-600">Завершите оформление вашего заказа</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                                1
+                            </div>
+                            <span class="text-sm mt-2 text-primary font-medium">Корзина</span>
+                        </div>
+                        <div class="h-1 w-16 bg-gray-300"></div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center font-bold">
+                                2
+                            </div>
+                            <span class="text-sm mt-2 text-gray-500">Оплата</span>
+                        </div>
+                        <div class="h-1 w-16 bg-gray-300"></div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center font-bold">
+                                3
+                            </div>
+                            <span class="text-sm mt-2 text-gray-500">Подтверждение</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основная часть -->
+        <div class="grid lg:grid-cols-3 gap-8 animate-slide-up">
+            <!-- Левая колонка - Товары -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Корзина пуста -->
+                <div id="emptyCart" class="hidden bg-white rounded-2xl shadow-lg p-8 text-center">
+                    <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shopping-cart text-gray-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Ваша корзина пуста</h3>
+                    <p class="text-gray-600 mb-8">Добавьте услуги, чтобы продолжить</p>
+                    <a href="services.html" class="inline-block bg-primary text-white px-8 py-3 rounded-xl font-semibold hover:bg-primary-dark transition-all duration-300 transform hover:-translate-y-1">
+                        Перейти к услугам
+                    </a>
+                </div>
+
+                <!-- Список услуг -->
+                <div id="cartItems" class="space-y-6">
+                    <!-- Услуга 1 -->
+                    <div class="cart-item bg-white rounded-2xl shadow-lg overflow-hidden border border-transparent hover:border-primary transition-all duration-300" data-id="1" data-price="5000">
+                        <div class="p-6">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between">
+                                <div class="flex items-start gap-4 mb-4 md:mb-0">
+                                    <div class="w-20 h-20 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-baby-carriage text-primary text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold mb-2">Подготовка к родам</h3>
+                                        <p class="text-gray-600 mb-2">Индивидуальные консультации и практические занятия по подготовке к естественным родам</p>
+                                        <div class="flex items-center gap-4">
+                                            <span class="text-primary font-bold text-lg price-display" data-id="1">5 000 ₽</span>
+                                            <span class="text-gray-500 text-sm">1 сеанс</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center border border-gray-300 rounded-xl">
+                                        <button class="quantity-minus w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition-colors duration-300" data-id="1">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <span class="quantity w-12 text-center font-medium" data-id="1">1</span>
+                                        <button class="quantity-plus w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition-colors duration-300" data-id="1">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <button class="remove-item w-10 h-10 flex items-center justify-center text-red-500 hover:bg-red-50 rounded-full transition-colors duration-300" data-id="1">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Услуга 2 -->
+                    <div class="cart-item bg-white rounded-2xl shadow-lg overflow-hidden border border-transparent hover:border-primary transition-all duration-300" data-id="2" data-price="8000">
+                        <div class="p-6">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between">
+                                <div class="flex items-start gap-4 mb-4 md:mb-0">
+                                    <div class="w-20 h-20 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-hands-helping text-primary text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold mb-2">Сопровождение в родах</h3>
+                                        <p class="text-gray-600 mb-2">Физическая и эмоциональная поддержка во время родовой деятельности</p>
+                                        <div class="flex items-center gap-4">
+                                            <span class="text-primary font-bold text-lg price-display" data-id="2">8 000 ₽</span>
+                                            <span class="text-gray-500 text-sm">Полная поддержка</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center border border-gray-300 rounded-xl">
+                                        <button class="quantity-minus w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition-colors duration-300" data-id="2">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <span class="quantity w-12 text-center font-medium" data-id="2">1</span>
+                                        <button class="quantity-plus w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition-colors duration-300" data-id="2">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <button class="remove-item w-10 h-10 flex items-center justify-center text-red-500 hover:bg-red-50 rounded-full transition-colors duration-300" data-id="2">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Услуга 3 -->
+                    <div class="cart-item bg-white rounded-2xl shadow-lg overflow-hidden border border-transparent hover:border-primary transition-all duration-300" data-id="3" data-price="3000">
+                        <div class="p-6">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between">
+                                <div class="flex items-start gap-4 mb-4 md:mb-0">
+                                    <div class="w-20 h-20 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-heart text-primary text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold mb-2">Послеродовая адаптация</h3>
+                                        <p class="text-gray-600 mb-2">Помощь в налаживании грудного вскармливания и уходе за новорожденным</p>
+                                        <div class="flex items-center gap-4">
+                                            <span class="text-primary font-bold text-lg price-display" data-id="3">3 000 ₽</span>
+                                            <span class="text-gray-500 text-sm">2 консультации</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center border border-gray-300 rounded-xl">
+                                        <button class="quantity-minus w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition-colors duration-300" data-id="3">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <span class="quantity w-12 text-center font-medium" data-id="3">1</span>
+                                        <button class="quantity-plus w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition-colors duration-300" data-id="3">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <button class="remove-item w-10 h-10 flex items-center justify-center text-red-500 hover:bg-red-50 rounded-full transition-colors duration-300" data-id="3">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Промокод -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold mb-4">Промокод</h3>
+                        <div class="flex gap-4">
+                            <input 
+                                type="text" 
+                                placeholder="Введите промокод"
+                                class="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
+                                id="promoCode"
+                            >
+                            <button 
+                                class="bg-gray-800 text-white px-6 py-3 rounded-xl font-semibold hover:bg-gray-900 transition-all duration-300"
+                                id="applyPromoBtn"
+                            >
+                                Применить
+                            </button>
+                        </div>
+                        <div id="promoMessage" class="mt-3 text-sm hidden"></div>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <button type="button" class="promo-suggestion px-3 py-1 border border-primary text-primary rounded-lg text-sm hover:bg-primary hover:text-white transition-colors duration-300" data-code="MAMA10">
+                                MAMA10 -10%
+                            </button>
+                            <button type="button" class="promo-suggestion px-3 py-1 border border-primary text-primary rounded-lg text-sm hover:bg-primary hover:text-white transition-colors duration-300" data-code="FIRST500">
+                                FIRST500 -500₽
+                            </button>
+                            <button type="button" class="promo-suggestion px-3 py-1 border border-primary text-primary rounded-lg text-sm hover:bg-primary hover:text-white transition-colors duration-300" data-code="SUPPORT20">
+                                SUPPORT20 -20%
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка - Итоги и оплата -->
+            <div class="space-y-6">
+                <!-- Итоговая сумма -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                    <h3 class="text-2xl font-bold mb-6">Итог заказа</h3>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Товары (<span id="itemsCount">3</span>)</span>
+                            <span class="font-medium" id="subtotal">16 000 ₽</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Скидка</span>
+                            <span class="font-medium text-green-600" id="discount">0 ₽</span>
+                        </div>
+                        <div class="border-t border-gray-300 pt-4">
+                            <div class="flex justify-between text-lg font-bold">
+                                <span>Итого к оплате</span>
+                                <span class="text-2xl" id="total">16 000 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Способ оплаты -->
+                    <div class="mb-6">
+                        <h4 class="font-bold mb-4">Способ оплаты</h4>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-3 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors duration-300 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                                <input type="radio" name="payment" value="card" checked class="mr-3 text-primary focus:ring-primary">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-6 bg-blue-500 rounded"></div>
+                                    <span>Банковская карта</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-3 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors duration-300 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                                <input type="radio" name="payment" value="apple" class="mr-3 text-primary focus:ring-primary">
+                                <div class="flex items-center gap-3">
+                                    <i class="fab fa-apple text-2xl"></i>
+                                    <span>Apple Pay</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-3 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors duration-300 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                                <input type="radio" name="payment" value="google" class="mr-3 text-primary focus:ring-primary">
+                                <div class="flex items-center gap-3">
+                                    <i class="fab fa-google text-2xl text-blue-500"></i>
+                                    <span>Google Pay</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-3 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors duration-300 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                                <input type="radio" name="payment" value="yoomoney" class="mr-3 text-primary focus:ring-primary">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-6 bg-purple-500 rounded"></div>
+                                    <span>ЮMoney</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Данные карты -->
+                    <div id="cardDetails" class="mb-6 space-y-4">
+                        <div class="form-group">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Номер карты</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-credit-card text-gray-400"></i>
+                                </div>
+                                <input 
+                                    type="text" 
+                                    placeholder="1234 5678 9012 3456"
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 card-input"
+                                    id="cardNumber"
+                                    maxlength="19"
+                                >
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Срок действия</label>
+                                <input 
+                                    type="text" 
+                                    placeholder="ММ/ГГ"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 card-input"
+                                    id="cardExpiry"
+                                    maxlength="5"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">CVC</label>
+                                <div class="relative">
+                                    <input 
+                                        type="text" 
+                                        placeholder="123"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 card-input"
+                                        id="cardCVC"
+                                        maxlength="3"
+                                    >
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                        <i class="fas fa-question-circle text-gray-400 cursor-help" title="3 цифры на обороте карты"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кнопка оплаты -->
+                    <button 
+                        id="payButton"
+                        class="w-full bg-primary text-white py-4 px-6 rounded-xl font-semibold hover:bg-primary-dark transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg flex items-center justify-center gap-3 mb-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        <i class="fas fa-lock"></i>
+                        <span>Оплатить</span>
+                        <span id="payAmount">16 000 ₽</span>
+                    </button>
+
+                    <p class="text-center text-sm text-gray-500">
+                        Нажимая кнопку, вы соглашаетесь с <a href="#" class="text-primary hover:underline">Условиями оплаты</a>
+                    </p>
+
+                    <!-- Защита -->
+                    <div class="mt-6 pt-6 border-t border-gray-300 flex items-center justify-center gap-2 text-sm text-gray-500">
+                        <i class="fas fa-shield-alt text-green-500"></i>
+                        <span>Ваши платежные данные защищены</span>
+                    </div>
+                </div>
+
+                <!-- Дополнительная информация -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h4 class="font-bold mb-4">Что включено в услуги?</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>Поддержка 24/7 по WhatsApp</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>Консультации по видеосвязи</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>Доступ к материалам</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-green-500 mt-1"></i>
+                            <span>Индивидуальный подход</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Поддержка -->
+                <div class="bg-gradient-to-r from-primary/10 to-primary/5 rounded-2xl p-6 text-center">
+                    <i class="fas fa-headset text-primary text-3xl mb-4"></i>
+                    <h4 class="font-bold mb-2">Нужна помощь?</h4>
+                    <p class="text-gray-600 mb-4">Мы всегда готовы помочь с выбором услуг</p>
+                    <button id="supportBtn" class="inline-flex items-center gap-2 text-primary font-semibold hover:text-primary-dark transition-colors duration-300">
+                        <i class="fas fa-comment-dots"></i>
+                        Написать в поддержку
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Успешная оплата (скрыто изначально) -->
+        <div id="successModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-md w-full p-8 transform scale-95 animate-fade-in">
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-success/20 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce-slow">
+                        <i class="fas fa-check-circle text-success text-5xl"></i>
+                    </div>
+                    
+                    <h3 class="text-3xl font-bold mb-4">Оплата прошла успешно!</h3>
+                    <p class="text-gray-600 mb-6">Ваш заказ №<span id="orderNumber">1567</span> подтвержден</p>
+                    
+                    <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-600">Сумма оплаты:</span>
+                            <span class="font-bold" id="successAmount">16 000 ₽</span>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-600">Способ оплаты:</span>
+                            <span id="successMethod">Банковская карта</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Дата:</span>
+                            <span id="successDate">14.01.2025</span>
+                        </div>
+                    </div>
+                    
+                    <div class="text-sm text-gray-500 mb-6">
+                        <p>Чек отправлен на вашу электронную почту</p>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <button 
+                            id="closeSuccessBtn"
+                            class="flex-1 bg-primary text-white py-3 px-6 rounded-xl font-semibold hover:bg-primary-dark transition-all duration-300"
+                        >
+                            Вернуться на главную
+                        </button>
+                        <button 
+                            id="printReceiptBtn"
+                            class="flex-1 border border-gray-300 text-gray-700 py-3 px-6 rounded-xl font-semibold hover:bg-gray-50 transition-all duration-300 flex items-center justify-center gap-2"
+                        >
+                            <i class="fas fa-print"></i>
+                            Распечатать
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer bg-gray-800 text-white py-12 mt-12">
+        <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-8">
+                <div class="footer-section">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-heart text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Доула</h3>
+                    </div>
+                    <p class="text-gray-300">Профессиональная поддержка для будущих мам</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="text-xl font-bold mb-4">Услуги</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Подготовка к родам</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Сопровождение в родах</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Послеродовая адаптация</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Консультации</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="text-xl font-bold mb-4">Помощь</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Частые вопросы</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Оплата</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Возврат</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Конфиденциальность</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="text-xl font-bold mb-4">Контакты</h4>
+                    <p class="text-gray-300 mb-2">support@materinstvo.ru</p>
+                    <p class="text-gray-300">+7 (999) 123-45-67</p>
+                    <div class="flex gap-4 mt-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-telegram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom border-t border-gray-700 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 Доула. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script src="theme-manager.js"></script>
+    <script>
+        // Инициализация данных корзины
+        class ShoppingCart {
+            constructor() {
+                this.cart = [
+                    { id: 1, name: 'Подготовка к родам', price: 5000, quantity: 1 },
+                    { id: 2, name: 'Сопровождение в родах', price: 8000, quantity: 1 },
+                    { id: 3, name: 'Послеродовая адаптация', price: 3000, quantity: 1 }
+                ];
+                this.appliedPromo = null;
+                this.promoDiscount = 0;
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.updateTotals();
+                this.setupCardMasks();
+                console.log('ShoppingCart initialized');
+            }
+
+            setupEventListeners() {
+                // Обработчики изменения количества
+                document.addEventListener('click', (e) => {
+                    if (e.target.closest('.quantity-plus')) {
+                        const id = parseInt(e.target.closest('.quantity-plus').dataset.id);
+                        this.increaseQuantity(id);
+                    }
+                    
+                    if (e.target.closest('.quantity-minus')) {
+                        const id = parseInt(e.target.closest('.quantity-minus').dataset.id);
+                        this.decreaseQuantity(id);
+                    }
+                    
+                    if (e.target.closest('.remove-item')) {
+                        const id = parseInt(e.target.closest('.remove-item').dataset.id);
+                        this.removeItem(id);
+                    }
+                    
+                    if (e.target.closest('.promo-suggestion')) {
+                        const code = e.target.closest('.promo-suggestion').dataset.code;
+                        document.getElementById('promoCode').value = code;
+                        this.applyPromo();
+                    }
+                });
+
+                // Промокод
+                document.getElementById('applyPromoBtn').addEventListener('click', () => this.applyPromo());
+                
+                // Оплата
+                document.getElementById('payButton').addEventListener('click', () => this.processPayment());
+                
+                // Поддержка
+                document.getElementById('supportBtn').addEventListener('click', () => {
+                    alert('Функция поддержки будет доступна в ближайшее время!');
+                });
+                
+                // Модальное окно
+                document.getElementById('closeSuccessBtn').addEventListener('click', () => this.closeSuccessModal());
+                document.getElementById('printReceiptBtn').addEventListener('click', () => this.printReceipt());
+                
+                // Переключение способа оплаты
+                document.querySelectorAll('input[name="payment"]').forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        const cardDetails = document.getElementById('cardDetails');
+                        if (e.target.value === 'card') {
+                            cardDetails.classList.remove('hidden');
+                        } else {
+                            cardDetails.classList.add('hidden');
+                        }
+                    });
+                });
+
+                // Ввод промокода по Enter
+                document.getElementById('promoCode').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        this.applyPromo();
+                    }
+                });
+            }
+
+            setupCardMasks() {
+                // Маска для номера карты
+                document.getElementById('cardNumber').addEventListener('input', (e) => {
+                    let value = e.target.value.replace(/\D/g, '');
+                    value = value.substring(0, 16);
+                    value = value.replace(/(\d{4})/g, '$1 ').trim();
+                    e.target.value = value;
+                });
+                
+                // Маска для срока действия
+                document.getElementById('cardExpiry').addEventListener('input', (e) => {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length >= 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                    e.target.value = value;
+                });
+                
+                // Маска для CVC
+                document.getElementById('cardCVC').addEventListener('input', (e) => {
+                    e.target.value = e.target.value.replace(/\D/g, '').substring(0, 3);
+                });
+            }
+
+            increaseQuantity(id) {
+                const item = this.cart.find(item => item.id === id);
+                if (item) {
+                    item.quantity++;
+                    this.updateQuantityDisplay(id, item.quantity);
+                    this.updateTotals();
+                    this.showNotification('success', `Количество "${item.name}" увеличено до ${item.quantity}`);
+                }
+            }
+
+            decreaseQuantity(id) {
+                const item = this.cart.find(item => item.id === id);
+                if (item && item.quantity > 1) {
+                    item.quantity--;
+                    this.updateQuantityDisplay(id, item.quantity);
+                    this.updateTotals();
+                    this.showNotification('success', `Количество "${item.name}" уменьшено до ${item.quantity}`);
+                }
+            }
+
+            removeItem(id) {
+                const item = this.cart.find(item => item.id === id);
+                if (item) {
+                    if (confirm(`Удалить "${item.name}" из корзины?`)) {
+                        this.cart = this.cart.filter(item => item.id !== id);
+                        const itemElement = document.querySelector(`.cart-item[data-id="${id}"]`);
+                        if (itemElement) {
+                            itemElement.style.opacity = '0';
+                            itemElement.style.transform = 'translateX(100%)';
+                            setTimeout(() => {
+                                itemElement.remove();
+                                this.updateTotals();
+                                this.showNotification('info', `"${item.name}" удален из корзины`);
+                            }, 300);
+                        }
+                    }
+                }
+            }
+
+            updateQuantityDisplay(id, quantity) {
+                const quantityElement = document.querySelector(`.quantity[data-id="${id}"]`);
+                if (quantityElement) {
+                    quantityElement.textContent = quantity;
+                }
+                
+                // Обновляем отображение цены
+                const item = this.cart.find(item => item.id === id);
+                if (item) {
+                    const priceElement = document.querySelector(`.price-display[data-id="${id}"]`);
+                    if (priceElement) {
+                        priceElement.textContent = this.formatPrice(item.price * quantity);
+                    }
+                }
+            }
+
+            applyPromo() {
+                const promoInput = document.getElementById('promoCode');
+                const code = promoInput.value.trim().toUpperCase();
+                const message = document.getElementById('promoMessage');
+
+                const validPromos = {
+                    'MAMA10': { type: 'percentage', value: 10 },
+                    'FIRST500': { type: 'fixed', value: 500 },
+                    'SUPPORT20': { type: 'percentage', value: 20 }
+                };
+                
+                if (!code) {
+                    this.showPromoMessage('Введите промокод', 'error');
+                    return;
+                }
+                
+                if (validPromos[code]) {
+                    if (this.appliedPromo === code) {
+                        this.showPromoMessage('Этот промокод уже применен', 'error');
+                        return;
+                    }
+                    
+                    this.appliedPromo = code;
+                    this.showPromoMessage(`Промокод "${code}" успешно применен!`, 'success');
+                    this.updateTotals();
+                } else {
+                    this.showPromoMessage('Неверный промокод', 'error');
+                    this.appliedPromo = null;
+                    this.updateTotals();
+                }
+            }
+
+            showPromoMessage(text, type) {
+                const message = document.getElementById('promoMessage');
+                message.textContent = text;
+                message.className = 'mt-3 text-sm';
+                message.classList.add(type === 'success' ? 'text-green-600' : 'text-red-600');
+                message.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    message.classList.add('hidden');
+                }, 5000);
+            }
+
+            updateTotals() {
+                let subtotal = 0;
+                let itemsCount = 0;
+                
+                this.cart.forEach(item => {
+                    subtotal += item.price * item.quantity;
+                    itemsCount += item.quantity;
+                });
+
+                // Применяем промокод если есть
+                let discount = 0;
+                if (this.appliedPromo) {
+                    const validPromos = {
+                        'MAMA10': { type: 'percentage', value: 10 },
+                        'FIRST500': { type: 'fixed', value: 500 },
+                        'SUPPORT20': { type: 'percentage', value: 20 }
+                    };
+                    
+                    const promo = validPromos[this.appliedPromo];
+                    if (promo.type === 'percentage') {
+                        discount = subtotal * (promo.value / 100);
+                    } else {
+                        discount = promo.value;
+                    }
+                }
+                
+                discount = Math.min(discount, subtotal);
+                this.promoDiscount = discount;
+
+                const total = subtotal - discount;
+
+                // Обновляем отображение
+                document.getElementById('itemsCount').textContent = itemsCount;
+                document.getElementById('subtotal').textContent = this.formatPrice(subtotal);
+                document.getElementById('discount').textContent = `-${this.formatPrice(discount)}`;
+                document.getElementById('total').textContent = this.formatPrice(total);
+                document.getElementById('payAmount').textContent = this.formatPrice(total);
+
+                // Обновляем количество в корзине
+                document.getElementById('cartCount').textContent = itemsCount;
+                document.getElementById('cartCountMobile').textContent = itemsCount;
+
+                // Показываем/скрываем пустую корзину
+                const emptyCart = document.getElementById('emptyCart');
+                const cartItems = document.getElementById('cartItems');
+                const payButton = document.getElementById('payButton');
+                
+                if (this.cart.length === 0) {
+                    emptyCart.classList.remove('hidden');
+                    cartItems.classList.add('hidden');
+                    payButton.disabled = true;
+                    payButton.classList.add('opacity-50', 'cursor-not-allowed');
+                } else {
+                    emptyCart.classList.add('hidden');
+                    cartItems.classList.remove('hidden');
+                    payButton.disabled = false;
+                    payButton.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            }
+
+            formatPrice(price) {
+                return new Intl.NumberFormat('ru-RU', {
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                }).format(price) + ' ₽';
+            }
+
+            validateCard() {
+                const cardNumber = document.getElementById('cardNumber').value.trim().replace(/\s/g, '');
+                const cardExpiry = document.getElementById('cardExpiry').value.trim();
+                const cardCVC = document.getElementById('cardCVC').value.trim();
+                
+                if (!cardNumber || !cardExpiry || !cardCVC) {
+                    this.showNotification('error', 'Заполните все поля карты');
+                    return false;
+                }
+                
+                if (!/^\d{16}$/.test(cardNumber)) {
+                    this.showNotification('error', 'Неверный номер карты (должно быть 16 цифр)');
+                    return false;
+                }
+                
+                if (!/^\d{2}\/\d{2}$/.test(cardExpiry)) {
+                    this.showNotification('error', 'Неверный формат срока действия (ММ/ГГ)');
+                    return false;
+                }
+                
+                const [month, year] = cardExpiry.split('/');
+                const currentYear = new Date().getFullYear() % 100;
+                const currentMonth = new Date().getMonth() + 1;
+                
+                if (parseInt(month) < 1 || parseInt(month) > 12) {
+                    this.showNotification('error', 'Неверный месяц');
+                    return false;
+                }
+                
+                if (parseInt(year) < currentYear || 
+                    (parseInt(year) === currentYear && parseInt(month) < currentMonth)) {
+                    this.showNotification('error', 'Карта просрочена');
+                    return false;
+                }
+                
+                if (!/^\d{3}$/.test(cardCVC)) {
+                    this.showNotification('error', 'Неверный CVC код (3 цифры)');
+                    return false;
+                }
+                
+                return true;
+            }
+
+            async processPayment() {
+                const button = document.getElementById('payButton');
+                const originalContent = button.innerHTML;
+                
+                // Проверяем, есть ли товары в корзине
+                if (this.cart.length === 0) {
+                    this.showNotification('error', 'Корзина пуста');
+                    return;
+                }
+                
+                // Проверяем способ оплаты
+                const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+                
+                if (paymentMethod === 'card') {
+                    if (!this.validateCard()) {
+                        return;
+                    }
+                }
+                
+                // Симуляция процесса оплаты
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Обработка платежа...';
+                button.disabled = true;
+                
+                // Анимация процесса
+                await this.sleep(1500);
+                
+                button.innerHTML = '<i class="fas fa-check"></i> Платеж подтвержден!';
+                
+                await this.sleep(1000);
+                
+                // Показываем модальное окно успеха
+                this.showSuccessModal(paymentMethod);
+                
+                // Восстанавливаем кнопку
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.disabled = false;
+                }, 2000);
+            }
+
+            showSuccessModal(paymentMethod) {
+                const modal = document.getElementById('successModal');
+                const total = document.getElementById('total').textContent;
+                const now = new Date();
+                
+                // Устанавливаем данные
+                document.getElementById('successAmount').textContent = total;
+                document.getElementById('successMethod').textContent = this.getPaymentMethodName(paymentMethod);
+                document.getElementById('successDate').textContent = now.toLocaleDateString('ru-RU');
+                document.getElementById('orderNumber').textContent = Math.floor(1000 + Math.random() * 9000);
+                
+                // Показываем модальное окно
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                
+                // Очищаем корзину
+                this.cart = [];
+                this.appliedPromo = null;
+                this.updateTotals();
+                
+                // Очищаем поля карты
+                document.getElementById('cardNumber').value = '';
+                document.getElementById('cardExpiry').value = '';
+                document.getElementById('cardCVC').value = '';
+                document.getElementById('promoCode').value = '';
+            }
+
+            getPaymentMethodName(method) {
+                const methods = {
+                    'card': 'Банковская карта',
+                    'apple': 'Apple Pay',
+                    'google': 'Google Pay',
+                    'yoomoney': 'ЮMoney'
+                };
+                return methods[method] || 'Неизвестно';
+            }
+
+            closeSuccessModal() {
+                document.getElementById('successModal').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                window.location.href = 'index.html';
+            }
+
+            printReceipt() {
+                // В реальном приложении здесь была бы печать чека
+                this.showNotification('success', 'Чек отправлен на печать');
+            }
+
+            showNotification(type, message) {
+                const notification = document.createElement('div');
+                notification.className = `fixed top-24 right-6 z-50 p-4 rounded-xl shadow-xl transform transition-all duration-500 animate-slide-up ${
+                    type === 'success' ? 'bg-green-500 text-white' : 
+                    type === 'error' ? 'bg-red-500 text-white' : 
+                    'bg-blue-500 text-white'
+                }`;
+                
+                notification.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} text-xl"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateX(100%)';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            document.body.removeChild(notification);
+                        }
+                    }, 500);
+                }, 5000);
+            }
+
+            sleep(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+        }
+
+        // Инициализация корзины при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM loaded, initializing shopping cart...');
+            window.shoppingCart = new ShoppingCart();
+            
+            // Инициализация темы
+            if (typeof ThemeManager !== 'undefined') {
+                ThemeManager.init();
+            } else {
+                console.error('ThemeManager not found!');
+            }
+        });
+
+        // Также инициализируем при полной загрузке страницы
+        window.addEventListener('load', () => {
+            console.log('Page fully loaded');
+            if (window.shoppingCart) {
+                window.shoppingCart.updateTotals();
+            }
+        });
+    </script>
+</body>
+</html>

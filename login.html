@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доула | Регистрация и вход</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B4513',
+                        'primary-dark': '#654321',
+                        secondary: '#f8f9fa',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="theme-manager.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen transition-colors duration-300">
+    <!-- Шапка -->
+    <header class="header bg-white shadow-md transition-colors duration-300">
+        <nav class="navbar max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="nav-brand group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-heart text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-primary">Доула</span>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium transition-colors duration-300 flex items-center gap-2">
+                        <i class="fas fa-home"></i>
+                        Главная
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors duration-300 flex items-center gap-2">
+                        <i class="fas fa-info-circle"></i>
+                        О проекте
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors duration-300 flex items-center gap-2">
+                        <i class="fas fa-question-circle"></i>
+                        Помощь
+                    </a>
+                    
+                    <li class="nav-item">
+                        <button id="darkModeToggle" 
+                           class="w-10 h-10 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-dark transition-all duration-300 hover:scale-110 ml-4">
+                           <i class="fas fa-moon text-sm"></i>
+                        </button>
+                    </li>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="min-h-[calc(100vh-80px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl w-full space-y-12">
+            <!-- Заголовок -->
+            <div class="text-center animate-fade-in">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Добро пожаловать в сообщество</h1>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Присоединяйтесь к тысячам мам, которые уже нашли поддержку и друзей в нашем сообществе
+                </p>
+            </div>
+
+            <!-- Основной контейнер с формами -->
+            <div class="grid md:grid-cols-2 gap-12 animate-slide-up">
+                <!-- Левая часть - Форма входа -->
+                <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 transform transition-all duration-500 hover:shadow-3xl">
+                    <div class="flex items-center justify-between mb-10">
+                        <h2 class="text-3xl font-bold text-gray-900">Войти в аккаунт</h2>
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-sign-in-alt text-primary text-2xl"></i>
+                        </div>
+                    </div>
+                    
+                    <form id="loginForm" class="space-y-6">
+                        <div class="form-group">
+                            <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                <i class="fas fa-envelope text-primary"></i>
+                                Email адрес
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-at text-gray-400"></i>
+                                </div>
+                                <input 
+                                    type="email" 
+                                    required 
+                                    placeholder="ваш@email.com"
+                                    class="w-full pl-10 pr-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
+                                >
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                <i class="fas fa-lock text-primary"></i>
+                                Пароль
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-key text-gray-400"></i>
+                                </div>
+                                <input 
+                                    type="password" 
+                                    required 
+                                    placeholder="Введите ваш пароль"
+                                    class="w-full pl-10 pr-12 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
+                                    id="loginPassword"
+                                >
+                                <button 
+                                    type="button" 
+                                    class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                    onclick="togglePasswordVisibility('loginPassword', this)"
+                                >
+                                    <i class="fas fa-eye text-gray-400 hover:text-primary transition-colors duration-300"></i>
+                                </button>
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+<label class="flex items-center">
+                                    <input type="checkbox" class="rounded border-gray-300 text-primary focus:ring-primary">
+                                    <span class="ml-2 text-sm text-gray-600">Запомнить меня</span>
+                                </label>
+                                <a href="#" class="text-sm text-primary hover:text-primary-dark transition-colors duration-300">
+                                    Забыли пароль?
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <button 
+                            type="submit" 
+                            class="w-full bg-primary text-white py-4 px-6 rounded-xl font-semibold hover:bg-primary-dark transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg flex items-center justify-center gap-3"
+                        >
+                            <i class="fas fa-sign-in-alt"></i>
+                            Войти в аккаунт
+                        </button>
+                        
+                        <div class="relative my-8">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-gray-300"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                <span class="px-4 bg-white text-gray-500">Или войдите через</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <button 
+                                type="button" 
+                                class="py-3 px-4 border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors duration-300 flex items-center justify-center gap-3"
+                            >
+                                <i class="fab fa-google text-red-500 text-xl"></i>
+                                <span>Google</span>
+                            </button>
+                            <button 
+                                type="button" 
+                                class="py-3 px-4 border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors duration-300 flex items-center justify-center gap-3"
+                            >
+                                <i class="fab fa-facebook text-blue-600 text-xl"></i>
+                                <span>Facebook</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Правая часть - Форма регистрации -->
+                <div class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-3xl shadow-2xl p-8 md:p-12 transform transition-all duration-500 hover:shadow-3xl">
+                    <div class="flex items-center justify-between mb-10">
+                        <h2 class="text-3xl font-bold text-gray-900">Создать аккаунт</h2>
+                        <div class="w-14 h-14 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-user-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    
+                    <form id="registerForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-user text-primary"></i>
+                                    Имя
+                                </label>
+<div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-user-circle text-gray-400"></i>
+                                    </div>
+                                    <input 
+                                        type="text" 
+                                        required 
+                                        placeholder="Ваше имя"
+                                        class="w-full pl-10 pr-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-user text-primary"></i>
+                                    Фамилия
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-user-circle text-gray-400"></i>
+                                    </div>
+                                    <input 
+                                        type="text" 
+                                        required 
+                                        placeholder="Ваша фамилия"
+                                        class="w-full pl-10 pr-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                <i class="fas fa-envelope text-primary"></i>
+                                Email адрес
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-at text-gray-400"></i>
+                                </div>
+                                <input 
+                                    type="email" 
+                                    required 
+                                    placeholder="ваш@email.com"
+                                    class="w-full pl-10 pr-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
+                                >
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-lock text-primary"></i>
+                                    Пароль
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-key text-gray-400"></i>
+</div>
+                                    <input 
+                                        type="password" 
+                                        required 
+                                        placeholder="Создайте пароль"
+                                        class="w-full pl-10 pr-12 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
+                                        id="registerPassword"
+                                    >
+                                    <button 
+                                        type="button" 
+                                        class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                        onclick="togglePasswordVisibility('registerPassword', this)"
+                                    >
+                                        <i class="fas fa-eye text-gray-400 hover:text-primary transition-colors duration-300"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-lock text-primary"></i>
+                                    Подтверждение
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-key text-gray-400"></i>
+                                    </div>
+                                    <input 
+                                        type="password" 
+                                        required 
+                                        placeholder="Повторите пароль"
+                                        class="w-full pl-10 pr-12 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
+                                        id="confirmPassword"
+                                    >
+                                    <button 
+                                        type="button" 
+                                        class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                        onclick="togglePasswordVisibility('confirmPassword', this)"
+                                    >
+                                        <i class="fas fa-eye text-gray-400 hover:text-primary transition-colors duration-300"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                                <i class="fas fa-baby text-primary"></i>
+                                Статус
+                            </label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <label class="flex items-center justify-center p-4 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors duration-300 has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+                                    <input type="radio" name="status" value="pregnant" class="sr-only">
+                                    <div class="text-center">
+<i class="fas fa-heartbeat text-xl mb-2"></i>
+                                        <span class="block text-sm font-medium">Беременна</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center justify-center p-4 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors duration-300 has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+                                    <input type="radio" name="status" value="mom" class="sr-only">
+                                    <div class="text-center">
+                                        <i class="fas fa-baby text-xl mb-2"></i>
+                                        <span class="block text-sm font-medium">Мама</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center justify-center p-4 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors duration-300 has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+                                    <input type="radio" name="status" value="planning" class="sr-only">
+                                    <div class="text-center">
+                                        <i class="fas fa-calendar-alt text-xl mb-2"></i>
+                                        <span class="block text-sm font-medium">Планирую</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center justify-center p-4 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors duration-300 has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+                                    <input type="radio" name="status" value="specialist" class="sr-only">
+                                    <div class="text-center">
+                                        <i class="fas fa-user-md text-xl mb-2"></i>
+                                        <span class="block text-sm font-medium">Специалист</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input 
+                                type="checkbox" 
+                                required
+                                class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded"
+                            >
+                            <label class="ml-2 block text-sm text-gray-600">
+                                Я согласен с <a href="#" class="text-primary hover:text-primary-dark transition-colors duration-300">Условиями использования</a> и <a href="#" class="text-primary hover:text-primary-dark transition-colors duration-300">Политикой конфиденциальности</a>
+                            </label>
+                        </div>
+                        
+                        <button 
+                            type="submit" 
+                            class="w-full bg-primary text-white py-4 px-6 rounded-xl font-semibold hover:bg-primary-dark transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg flex items-center justify-center gap-3"
+                        >
+                            <i class="fas fa-user-plus"></i>
+                            Создать аккаунт
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Дополнительная информация -->
+<div class="text-center animate-fade-in">
+                <div class="grid md:grid-cols-3 gap-8 mt-12">
+                    <div class="p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Сообщество</h3>
+                        <p class="text-gray-600">Общайтесь с другими мамами, делитесь опытом и находите поддержку</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-book-medical text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Эксперты</h3>
+                        <p class="text-gray-600">Получайте консультации от профессиональных доул и врачей</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-calendar-check text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Планирование</h3>
+                        <p class="text-gray-600">Следите за своим состоянием с помощью наших инструментов</p>
+                    </div>
+                </div>
+                
+                <div class="mt-12 pt-8 border-t border-gray-200">
+                    <p class="text-gray-600">
+                        Уже есть аккаунт? <a href="#" onclick="switchToLogin()" class="text-primary hover:text-primary-dark font-semibold transition-colors duration-300">Войдите здесь</a>
+                        <br class="sm:hidden">
+                        Нет аккаунта? <a href="#" onclick="switchToRegister()" class="text-primary hover:text-primary-dark font-semibold transition-colors duration-300">Зарегистрируйтесь</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer bg-gray-800 text-white py-12 mt-12">
+        <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-8">
+                <div class="footer-section">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-heart text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Доула</h3>
+                    </div>
+                    <p class="text-gray-300">Сообщество поддержки для будущих и настоящих мам</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="text-xl font-bold mb-4">Навигация</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors duration-300">Главная</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">О проекте</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Форум</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Помощь</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="text-xl font-bold mb-4">Ресурсы</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Статьи</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Вопрос-ответ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Календарь</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">Чек-листы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="text-xl font-bold mb-4">Контакты</h4>
+                    <p class="text-gray-300 mb-2">support@materinstvo.ru</p>
+                    <p class="text-gray-300">+7 (XXX) XXX-XX-XX</p>
+                    <div class="flex gap-4 mt-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-telegram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-vk text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom border-t border-gray-700 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 Доула. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script>
+        // Функция для переключения видимости пароля
+        function togglePasswordVisibility(passwordId, button) {
+            const passwordInput = document.getElementById(passwordId);
+            const icon = button.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Функция для переключения между формами (для демонстрации)
+        function switchToLogin() {
+            document.getElementById('loginForm').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'center'
+            });
+            
+            // Добавляем визуальный эффект
+            const loginCard = document.querySelector('.grid > div:first-child');
+            loginCard.classList.add('ring-2', 'ring-primary', 'ring-offset-2');
+            setTimeout(() => {
+                loginCard.classList.remove('ring-2', 'ring-primary', 'ring-offset-2');
+            }, 2000);
+        }
+
+        function switchToRegister() {
+            document.getElementById('registerForm').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'center'
+            });
+            
+            // Добавляем визуальный эффект
+            const registerCard = document.querySelector('.grid > div:last-child');
+            registerCard.classList.add('ring-2', 'ring-primary', 'ring-offset-2');
+            setTimeout(() => {
+                registerCard.classList.remove('ring-2', 'ring-primary', 'ring-offset-2');
+            }, 2000);
+        }
+// Обработка формы входа
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // В реальном приложении здесь была бы отправка на сервер
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Вход...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Симуляция успешного входа
+                showNotification('success', 'Вы успешно вошли в систему!');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // В реальном приложении здесь был бы редирект
+                // window.location.href = 'dashboard.html';
+            }, 1500);
+        });
+
+        // Обработка формы регистрации
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Валидация паролей
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showNotification('error', 'Пароли не совпадают!');
+                return;
+            }
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Регистрация...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Симуляция успешной регистрации
+                showNotification('success', 'Регистрация прошла успешно! Добро пожаловать!');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // В реальном приложении здесь был бы редирект
+                // window.location.href = 'welcome.html';
+            }, 2000);
+        });
+
+        // Функция для показа уведомлений
+        function showNotification(type, message) {
+            // Создаем элемент уведомления
+            const notification = document.createElement('div');
+            notification.className = fixed top-24 right-6 z-50 p-4 rounded-xl shadow-xl transform transition-all duration-500 animate-slide-up ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            };
+            
+            notification.innerHTML = 
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} text-xl"></i>
+                    <span>${message}</span>
+                </div>
+            ;
+            
+            document.body.appendChild(notification);
+            
+            // Автоматическое скрытие через 5 секунд
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 5000);
+        }
+
+        // Инициализация выбранного статуса по умолчанию
+        document.querySelector('input[name="status"][value="mom"]').checked = true;
+    </script>
+</body>
+</html>
